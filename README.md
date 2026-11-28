@@ -243,7 +243,7 @@ Apps and add-ons, Files Claude changed, Background work, Preview, Notes, Helpers
 
 ### The bottom bar
 
-Shows how full the chat is ("Chat 42% full") once Claude has replied in this window (before that, an empty bar; point at it to see when the number comes) and, on a plan, your limits in short, for example "5-hour 40%", "Weekly 12%" or "Month $38 left". Click any of them to see every period: the 5-hour limit, the week (and a week per model when your plan has one) and the month, each with how much is used, how much is left and when it resets. A period your account has not reported says so. **Show at the bottom of chats**, in that panel and in Settings, Usage and cost, picks which ones you see: Chat size, 5-hour, Weekly, Monthly. A monthly amount from a budget you typed in is an estimate, so it reads "about". While Claude works it shows a rough time left; while an approval card or question waits on you, it says **Waiting for you** instead. Click the chat size to summarize older messages now.
+Shows how full the chat is ("Chat 42% full") once Claude has replied in this window (before that, an empty bar; point at it to see when the number comes) and, on a plan, your limits in short, for example "5-hour 40%", "Weekly 12%" or "Month $38 left". Click any of them to see every period: the 5-hour limit, the week (and a week per model when your plan has one) and the month, each with how much is used, how much is left and when it resets. A period your account has not reported says so. **Show at the bottom of chats**, in that panel and in Settings, Usage and cost, picks which ones you see: Chat size, 5-hour, Weekly, Monthly. Until you change it, Hearth shows Chat size plus the first limit your account reports (5-hour, then weekly, then monthly), so an account with only a monthly amount shows that, and the bar never sits empty. Once you tick or untick anything, your choice is kept. A monthly amount from a budget you typed in is an estimate, so it reads "about". While Claude works it shows a rough time left; while an approval card or question waits on you, it says **Waiting for you** instead. Click the chat size to summarize older messages now.
 
 ## Permissions
 
@@ -451,4 +451,4 @@ If you use schedules or leave work running, go to **Settings, Notifications and 
 
 Your chats stay, because they belong to Claude Code. To remove Hearth's own settings too, delete the `.hearth` folder in your user folder, and the settings folder named under [Your data](#your-data).
 
-<!-- checked for: 0.7.7 -->
+<!-- checked for: 0.7.8 -->
