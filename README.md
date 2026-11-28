@@ -157,6 +157,8 @@ Tip: start with **Ask me first**. Claude then asks before it changes anything.
 
 Your messages and Claude's replies. Under each message are small icons. Point at one to see its name.
 
+Each message also shows a small time under it. For the first 15 minutes it says how long ago the message was sent or received ("just now", "3 min ago"). After that it shows the time of day, the way your computer shows it ("2:41 PM" or "14:41"), with the day added for older messages. Your message shows when you sent it. A reply shows when Claude finished it. Point at the time to see the full date. Messages from older chats that have no stored time show nothing. To hide the times, turn off **Show times on messages** in Settings, Chats.
+
 To copy part of a reply, select it and press **Copy** next to **Reply** (links come along when you paste into an app that keeps them), or right-click and choose **Copy**. Right-click a link to **Copy link**. To answer one part of a reply, select the text in it and press **Reply** (or right-click and choose **Reply with quote**, or press Cmd+Shift+L, Ctrl+Shift+L on Windows). The quote shows as a card above your message box, with an X to remove it (or press Esc in an empty box), and you type your answer below it. Replying again replaces the quote. In the chat, your message shows the quote as an indented card above your words. Click it to see all of it and jump to the reply it came from. **Reply to this** in a reply's **More** menu quotes its first lines.
 
 | Icon | What it does |
@@ -464,4 +466,4 @@ If you use schedules or leave work running, go to **Settings, Notifications and 
 
 Your chats stay, because they belong to Claude Code. To remove Hearth's own settings too, delete the `.hearth` folder in your user folder, and the settings folder named under [Your data](#your-data).
 
-<!-- checked for: 0.8.0 -->
+<!-- checked for: 0.8.1 -->
