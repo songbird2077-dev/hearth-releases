@@ -131,6 +131,8 @@ The other `.zip` files in the list are for Hearth's own updater. You do not need
 5. **To work with your own files,** use **New chat with options** (Cmd+Shift+N or Ctrl+Shift+N) and pick a folder, such as Documents. Do not pick your whole home folder. Claude works inside the folder you pick and asks before going outside it.
 6. Type your message and press **Enter** to send. **Shift+Enter** starts a new line.
 
+**While Claude is still replying**, you can keep typing. A message you send then waits for the reply to end, and shows **Waits for Claude to finish.** with a **Send now** button. **Send now** stops the reply, the same way the Stop button does (a command that was running ends as it would with Stop), and Claude takes your message right away, with the whole chat still in mind. To do this as you send, press **Cmd+Enter** on a Mac (**Ctrl+Enter** on Windows) instead of Enter. With the message box empty, the same keys send the latest waiting message now. To stop without sending anything, press Stop or Esc.
+
 Tip: start with **Ask me first**. Claude then asks before it changes anything.
 
 ## The main window
@@ -274,6 +276,20 @@ Turn this on when you want Claude to get on with the work without putting your f
 - **On Windows** there is no safety box for commands. Simple reading commands (listing a folder, showing a file, searching one file) with their everyday options and Claude's own file edits go ahead; edits show in **Files Claude changed**, where **Undo** brings them back. Every other command shows an approval card first: installs, builds, tests, Git commands (a project's own Git settings can make them run programs) and commands joined with `|` too, and so does reading a file with keys or passwords. **Always allow** on the card lets that exact command through until Claude changes a file in this chat. Each command starts in the chat's own folder, and a reading command that climbs out with `..` asks. This is a safety net, not a wall: a program you allow can still change anything your account can. On **Never ask** there is no card.
 - **Protected places**: Desktop, Documents, Downloads, Pictures, Movies (Videos on Windows), Music, iCloud Drive or OneDrive, and your home folder stay read-only for programs Claude runs, even when a chat's folder holds them. Make one of them a chat's folder on purpose and those programs can change it in that chat. Settings, **Permissions** lists them, with a switch for each.
 - Undo and **Rewind to here** bring back files Claude edited, not files a command changed. Before you pick **Do it all**, **Never ask** or **Full access, safely**, Hearth checks for a backup (Time Machine on a Mac, File History or OneDrive on Windows). If there is none, it says so and offers to open the backup settings. You can always continue, and tick "Don't show this again".
+
+### Work in a copy
+
+An extra for **Full access, safely**, for when you want Claude to work freely but never touch your folder until you say so. With it on, Claude works in a copy of the chat's folder that Hearth keeps in its own space. Claude can still read everything Full access, safely lets it read. Nothing in your folder changes until you look at the changes and copy them over yourself.
+
+- **Where to turn it on**: in the **New chat** window under **Full access, safely**, in the **Claude setup** panel of a new chat before its first message, and in Settings, **Permissions** (**Work in a copy for new chats**). It is chosen when a chat starts: a chat that already has messages keeps working where it started. A chat that works in a copy keeps **Full access, safely** on.
+- **While Claude works**: a bar above the message box says how many files changed in the copy. Claude's own edits outside the copy are stopped, and programs it runs can only change files in the copy. The copy has no Git history and no installed packages (like `node_modules`); Claude is told so, reads Git history from your real folder, and can install packages in the copy.
+- **Review changes** (on the bar) shows each new, changed, moved or deleted file, and the changes line by line. **Copy to my folder** puts them in your folder. They then show in **Files Claude changed**, where **Undo** brings your files back. The next review shows only what changed after that.
+- **Copy to my folder copies exactly what you looked at.** If Claude changed the copy again after you opened the review, nothing is copied and the sheet asks you to review again.
+- **If a file in your folder changed** since the copy was made, nothing is copied, and the sheet lists those files, so nothing you did is lost. Settings files (like `.claude` or `.vscode`) are never copied over.
+- **Start over** throws the copy away and makes a fresh one from your folder. Hearth asks first: changes in the copy that you have not copied over are lost. Your folder stays as it is.
+- The copy is removed when you delete the chat. Codex, forking, plugin tools that might change files (other than ones that only read) and Claude's other tools that could change files outside the copy are not available in a chat that works in a copy. While a command Claude started is still running in the background, Claude's own edits and Copy to my folder wait for it.
+- **If the copy can't be used** (the chat's folder moved, or the copy's folder is not the one Hearth made), the chat says so and doesn't start. For a folder that moved, **Review changes** offers **Start over**. A chat set to work in a copy never quietly works in your folder instead.
+- **On Windows** it is a preview: turn on **Try Work in a copy on Windows (preview)** in Settings, **Permissions** first. Until then the switch is hidden and Hearth doesn't touch WSL. With it on, Claude works in a small Linux workspace of Hearth's own (WSL), where your drives are read-only and Windows programs can't be started. Settings, **Permissions** says where it stands and offers the next step: **Set up** (a one-time download of Ubuntu and a few tools; Hearth asks first and shows each step), then **Sign in** (a window where you sign in to Claude once inside the workspace). If WSL itself is missing or too old, it says what to run in PowerShell. Until the workspace is ready, the switch is off.
 
 ## Features
 
@@ -427,7 +443,7 @@ The **Claude engine** (Claude Code) has its own part of that page. It never upda
 ## Your data
 
 - **Chats** are Claude Code's own files, in the `.claude` folder in your user folder. Hearth reads them and keeps no second copy. It changes a chat file only when you ask (blanking out secrets, or moving old chats to the Trash).
-- **Hearth's own settings** (chat names, groups, pins, options) are in `~/Library/Application Support/Hearth` on a Mac and `%APPDATA%\Hearth` on Windows.
+- **Hearth's own settings** (chat names, groups, pins, options) are in `~/Library/Application Support/Hearth` on a Mac and `%APPDATA%\Hearth` on Windows. The copies **Work in a copy** chats work in are in its `workspaces` folder.
 - **Your looks, mods, pages, attachments and backups** are in the `.hearth` folder in your user folder.
 - Nothing lives inside the app, so an update never touches your data. Before a new version changes Hearth's settings files, it saves a safety copy.
 - Everything stays on your computer, except what Claude Code already sends to Anthropic to answer you.
@@ -467,4 +483,4 @@ If you use schedules or leave work running, go to **Settings, Notifications and 
 
 Your chats stay, because they belong to Claude Code. To remove Hearth's own settings too, delete the `.hearth` folder in your user folder, and the settings folder named under [Your data](#your-data).
 
-<!-- checked for: 0.8.2 -->
+<!-- checked for: 0.8.3 -->
