@@ -445,6 +445,7 @@ The **Claude engine** (Claude Code) has its own part of that page. It never upda
 | An app works in the Claude app but not in Hearth | Open the Apps and add-ons panel and read **Compared with the Claude app**. It says what differs, for example another account or a desktop extension Hearth does not have, and gives you the button to fix it. |
 | An update did not install | Open Settings, Account and updates to read why. On Windows 0.4.2 or older, run the newest setup file once. On a Mac, check that Hearth is in Applications. |
 | Chat still asks on **Do it all** | That level still asks about risky things, such as files outside the chat's folder. The approval card says why. Allow it once, or choose always allow for that exact step. |
+| A chat says **Do it all isn't available here** | Claude Code turned that level off for this run, for example while Fast mode is on or with some models. The chat keeps Do it all as its level and tries it again next time. Your setting for new chats does not change. |
 | Claude stopped unexpectedly | Click **Try again** on the note in the chat. It starts Claude again; if your last message got no answer, it goes back in the message box so you can send it again. Nothing is sent twice by itself. |
 | Claude is not signed in | Click **Sign in with Claude** again. **Open the browser again** replaces a stuck sign-in. |
 | Hearth acts oddly | Choose **Restart Hearth** in Hearth's menu. If the look looks broken, choose **Help, Relaunch with the plain look**. |
@@ -466,4 +467,4 @@ If you use schedules or leave work running, go to **Settings, Notifications and 
 
 Your chats stay, because they belong to Claude Code. To remove Hearth's own settings too, delete the `.hearth` folder in your user folder, and the settings folder named under [Your data](#your-data).
 
-<!-- checked for: 0.8.1 -->
+<!-- checked for: 0.8.2 -->
