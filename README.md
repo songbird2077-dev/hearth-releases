@@ -131,7 +131,7 @@ The other `.zip` files in the list are for Hearth's own updater. You do not need
 5. **To work with your own files,** use **New chat with options** (Cmd+Shift+N or Ctrl+Shift+N) and pick a folder, such as Documents. Do not pick your whole home folder. Claude works inside the folder you pick and asks before going outside it.
 6. Type your message and press **Enter** to send. **Shift+Enter** starts a new line.
 
-**While Claude is still replying**, you can keep typing. A message you send then waits for the reply to end, and shows **Waits for Claude to finish.** with a **Send now** button. **Send now** stops the reply, the same way the Stop button does (a command that was running ends as it would with Stop), and Claude takes your message right away, with the whole chat still in mind. To do this as you send, press **Cmd+Enter** on a Mac (**Ctrl+Enter** on Windows) instead of Enter. With the message box empty, the same keys send the latest waiting message now. To stop without sending anything, press Stop or Esc.
+**While Claude is still replying**, you can keep typing and press Enter as usual. Your message does not stop Claude. Claude reads it at its next step, shows **Claude will read this at its next step.** under it, and keeps working, changing course if your message asks for it (or stopping itself if you say it is going the wrong way). Only the Stop button, or Esc, stops Claude.
 
 Tip: start with **Ask me first**. Claude then asks before it changes anything.
 
@@ -507,4 +507,4 @@ If you use schedules or leave work running, go to **Settings, Notifications and 
 
 Your chats stay, because they belong to Claude Code. To remove Hearth's own settings too, delete the `.hearth` folder in your user folder, and the settings folder named under [Your data](#your-data).
 
-<!-- checked for: 0.8.5 -->
+<!-- checked for: 0.8.6 -->
