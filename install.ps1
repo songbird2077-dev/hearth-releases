@@ -100,6 +100,65 @@
         $shortcut.TargetPath = $app
         $shortcut.WorkingDirectory = Split-Path $app
         $shortcut.Save()
+        # Windows shows Hearth's notifications only for an app id that a Start menu shortcut
+        # carries. The installer's shortcut has Hearth's (dev.songbird.hearth); give the one just
+        # made here the same. Only this new shortcut is changed. If it fails, the plain shortcut
+        # stays, and Hearth's Settings, Notifications offers Fix the shortcut.
+        try {
+          if (-not ('HearthInstall.ShortcutId' -as [type])) {
+            Add-Type -IgnoreWarnings -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+namespace HearthInstall {
+  [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+  interface IPropertyStore {
+    void GetCount(out uint count);
+    void GetAt(uint index, out PropertyKey key);
+    void GetValue(ref PropertyKey key, out PropVariant value);
+    void SetValue(ref PropertyKey key, ref PropVariant value);
+    void Commit();
+  }
+  [StructLayout(LayoutKind.Sequential, Pack = 4)]
+  struct PropertyKey { public Guid fmtid; public uint pid; }
+  [StructLayout(LayoutKind.Explicit)]
+  struct PropVariant {
+    [FieldOffset(0)] public ushort vt;
+    [FieldOffset(8)] public IntPtr p;
+    [FieldOffset(16)] public IntPtr rest;
+  }
+  [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+  class ShellLink { }
+  public static class ShortcutId {
+    public static void Set(string path, string id) {
+      object link = new ShellLink();
+      try {
+        IPersistFile file = (IPersistFile)link;
+        file.Load(path, 2);
+        IPropertyStore store = (IPropertyStore)link;
+        PropertyKey key = new PropertyKey();
+        key.fmtid = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3");
+        key.pid = 5;
+        PropVariant value = new PropVariant();
+        value.vt = 31;
+        value.p = Marshal.StringToCoTaskMemUni(id);
+        try {
+          store.SetValue(ref key, ref value);
+          store.Commit();
+        } finally {
+          Marshal.FreeCoTaskMem(value.p);
+        }
+        file.Save(path, true);
+      } finally {
+        Marshal.ReleaseComObject(link);
+      }
+    }
+  }
+}
+'@
+          }
+          [HearthInstall.ShortcutId]::Set($lnk, 'dev.songbird.hearth')
+        } catch { }
       } catch { }
     }
 
